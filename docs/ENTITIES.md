@@ -4,6 +4,15 @@ Every `example_*` ID is a placeholder. Replace it in both `dashboard/dashboard-t
 
 | Placeholder | Purpose |
 | --- | --- |
+| `sensor.example_electricity_total` | Kumulativní elektřina kWh |
+| `sensor.example_gas_total` | Kumulativní plyn m3 |
+| `counter.example_water_total` | Kumulativní voda l |
+| `lock.example_entrance_lock` | Vstupní zámek; oddělené odemknutí musí podporovat integrace |
+| `binary_sensor.example_fridge_door` | Kontakt dveří lednice |
+| `sensor.example_fridge_door_battery` | Baterie kontaktu lednice |
+| `sensor.example_fridge_openings` | Volitelná statistika otevření lednice s atributem prehled |
+| `sensor.example_room_3_battery` | Baterie teploměru místnosti 3 |
+| `sensor.example_room_4_battery` | Baterie teploměru místnosti 4 |
 | `sensor.example_fridge_humidity` | Vlhkost lednice % |
 | `sensor.example_freezer_humidity` | Vlhkost mrazáku % |
 | `weather.example_weather` | Aktuální počasí |

@@ -77,3 +77,11 @@ Telefon na výšku skládá panely pod sebe a kamery lze posouvat do stran. Doty
 
 ## Světla ovládaná pohybem
 Volitelný `packages/cellar_motion.yaml` mapuje dvě čidla na dvě samostatná světla. Nahraďte všechny `example_room_*` entity a zapněte packages. Pohyb rozsvítí; tři minuty stavu čidla off zhasnou. Ruční zapnutí při off spustí nový celý odpočet; další pohyb ho zruší. Neznámé či nedostupné čidlo nezhasíná. Doba se počítá od uvolnění čidla, nikoli od fyzického posledního pohybu. Restart HA zahájí nový odpočet, reload automatizací probíhající odpočet zruší. Fyzické tlačítko Shelly musí zůstat lokálně spárované s výstupem. Po instalaci otestujte skutečný pohyb a ruční zapnutí.
+
+## Dveře, chlazení a pokojové teploty
+
+Spodní pás má dvě řady po sedmi dlaždicích. Vstupní dveře zobrazují stav zámku a otevřou historii za 24 hodin nebo 7 dní. Ve veřejné šabloně jsou povely zámku záměrně vypnuté (DOOR_UNBOLT_CONFIRMED=false). Zapněte je až po ověření, že konkrétní zámek a integrace oddělují odemknutí závory od zatažení střelky. Současně musí entita hlásit podporu samostatného otevření; povel k zatažení střelky dashboard nenabízí.
+
+Dlaždice Lednice / mrazák ukazuje obě teploty. Lednice má historii teplot a dveří; při dostupné entitě example_fridge_openings s atributem prehled se zobrazí i podrobná statistika otevření a jejich trvání. Bez tohoto volitelného souhrnu se použijí základní grafy z Recorderu. Mrazák má graf teploty a vlhkosti. V panelu pokojových teplot jsou čtyři místnosti včetně vlhkosti a baterií.
+
+![Lednice a historie otevření / Fridge opening history](docs/cooling-preview.png)

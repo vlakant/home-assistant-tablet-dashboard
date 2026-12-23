@@ -77,3 +77,11 @@ Portrait phones stack panels vertically and cameras scroll horizontally. Touch c
 
 ## Motion-controlled lights
 Optional `packages/cellar_motion.yaml` maps two motion sensors to two lights. Replace all `example_room_*` entities and enable packages. Motion turns on; three minutes of sensor off turns off. Manual on while clear starts a fresh countdown; motion cancels it. Unknown/unavailable sensors never turn lights off. The interval starts when the sensor reports clear. HA restart begins a fresh countdown; automation reload cancels pending countdowns. Keep physical Shelly buttons paired locally with their outputs. Test physical motion and manual on after installation.
+
+## Entrance lock, cooling and room temperatures
+
+The status strip has two rows of seven tiles. The entrance tile opens lock state history for 24 hours or seven days. Commands are disabled by default in the public template (DOOR_UNBOLT_CONFIRMED=false). Enable them only after verifying that your device and integration distinguish bolt unlocking from latch retraction. The entity must also expose separate opening support; this dashboard never offers a latch-opening command.
+
+The cooling tile shows fridge and freezer temperatures. The fridge offers temperature and door history; an optional example_fridge_openings sensor with a prehled report enables detailed opening statistics. Without the report, standard Recorder charts are used. The freezer offers temperature and humidity charts. Four room temperatures retain humidity and battery indicators.
+
+![Lednice a historie otevření / Fridge opening history](docs/cooling-preview.png)

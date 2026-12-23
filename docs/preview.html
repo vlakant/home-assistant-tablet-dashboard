@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kitchen Atlas preview</title>
+  <style>
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17211e}
+    kitchen-atlas{display:block;width:100%;height:100%}
+  </style>
+</head>
+<body>
+  <kitchen-atlas></kitchen-atlas>
+  <script>
+    class DemoCamera extends HTMLElement {
+      constructor(){super();this.attachShadow({mode:'open'});}
+      connectedCallback(){
+        const n=Number((this.stateObj?.entity_id||'').match(/(\d+)$/)?.[1]||1);
+        const scenes=[
+          'radial-gradient(circle at 72% 28%,#d8b77a55 0 7%,transparent 8%),linear-gradient(145deg,#263a32 0 37%,#536451 38% 52%,#1a2823 53%)',
+          'linear-gradient(18deg,#1a2823 0 32%,transparent 33%),linear-gradient(155deg,#45584d 0 44%,#24352f 45% 70%,#17231f 71%)',
+          'radial-gradient(ellipse at 30% 60%,#87917c44 0 18%,transparent 19%),linear-gradient(125deg,#1b2a25,#455b51 52%,#1a2722)'
+        ];
+        this.shadowRoot.innerHTML=`<style>:host{display:block;width:100%;height:100%}.scene{width:100%;height:100%;position:relative;background:${scenes[n-1]};filter:saturate(.65)}.scene:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 70px,#ffffff08 71px),linear-gradient(#0000,#0005)}.mask{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);padding:7px 10px;border-radius:7px;background:#101915c9;color:#d6ddd6;font:600 10px Arial;letter-spacing:.12em;white-space:nowrap}</style><div class="scene"><span class="mask">SOUKROMÝ OBRAZ SKRYT</span></div>`;
+      }
+    }
+    customElements.define('ha-camera-stream',DemoCamera);
+  </script>
+  <script src="../www/kitchen-atlas.js"></script>
+  <script>
+    const now=Date.now(), isoOffset=s=>new Date(now+s*1000).toISOString();
+    const state=(entity_id,value,attributes={})=>({entity_id,state:String(value),attributes,last_changed:new Date(now-17*60000).toISOString(),last_updated:new Date().toISOString()});
+    const states={
+      'sensor.example_outdoor_temperature':state('sensor.example_outdoor_temperature','17.8'),
+      'sensor.example_indoor_temperature':state('sensor.example_indoor_temperature','22.4'),
+      'sensor.example_daily_total_cost':state('sensor.example_daily_total_cost','94'),
+      'sensor.example_daily_electricity':state('sensor.example_daily_electricity','7.36'),
+      'sensor.example_daily_electricity_cost':state('sensor.example_daily_electricity_cost','51'),
+      'sensor.example_daily_gas':state('sensor.example_daily_gas','1.84'),
+      'sensor.example_daily_gas_cost':state('sensor.example_daily_gas_cost','36'),
+      'sensor.example_daily_water':state('sensor.example_daily_water','164'),
+      'sensor.example_daily_water_cost':state('sensor.example_daily_water_cost','7'),
+      'light.example_light_1':state('light.example_light_1','on',{brightness:176}),
+      'light.example_light_2':state('light.example_light_2','off',{brightness:0}),
+      'light.example_light_3':state('light.example_light_3','on',{brightness:92}),
+      'sensor.example_room_1_temperature':state('sensor.example_room_1_temperature','22.8'),
+      'sensor.example_room_1_humidity':state('sensor.example_room_1_humidity','46'),
+      'sensor.example_room_2_temperature':state('sensor.example_room_2_temperature','21.7'),
+      'sensor.example_room_2_humidity':state('sensor.example_room_2_humidity','49'),
+      'sensor.example_fridge_temperature':state('sensor.example_fridge_temperature','4.6'),
+      'sensor.example_freezer_temperature':state('sensor.example_freezer_temperature','-18.3'),
+      'binary_sensor.example_heating_active':state('binary_sensor.example_heating_active','on'),
+      'sensor.example_heating_level':state('sensor.example_heating_level','38'),
+      'binary_sensor.example_window_open':state('binary_sensor.example_window_open','off'),
+      'sensor.example_washer_state':state('sensor.example_washer_state','running'),
+      'sensor.example_washer_remaining_minutes':state('sensor.example_washer_remaining_minutes','43'),
+      'sensor.example_dryer_state':state('sensor.example_dryer_state','power_off'),
+      'sensor.example_dryer_remaining_minutes':state('sensor.example_dryer_remaining_minutes','0'),
+      'switch.example_light_4':state('switch.example_light_4','off'),
+      'binary_sensor.example_internet_online':state('binary_sensor.example_internet_online','on'),
+      'binary_sensor.example_low_tariff':state('binary_sensor.example_low_tariff','off'),
+      'switch.example_pool_filter':state('switch.example_pool_filter','on'),
+      'sensor.example_pool_temperature':state('sensor.example_pool_temperature','27.4'),
+      'sensor.example_tablet_battery':state('sensor.example_tablet_battery','81'),
+      'input_boolean.example_bin_ready':state('input_boolean.example_bin_ready','off'),
+      'input_boolean.example_bio_bin_ready':state('input_boolean.example_bio_bin_ready','on'),
+      'input_button.example_notification_button':state('input_button.example_notification_button','2026-09-20T12:00:00+00:00'),
+      'camera.example_camera_1':state('camera.example_camera_1','streaming'),
+      'camera.example_camera_2':state('camera.example_camera_2','streaming'),
+      'camera.example_camera_3':state('camera.example_camera_3','streaming'),
+      'script.tablet_minutka_command':state('script.tablet_minutka_command','off')
+    };
+    for(const n of [1,2,3]){
+      const running=n===2;
+      states[`input_select.tablet_minutka_${n}_stav`]=state(`input_select.tablet_minutka_${n}_stav`,running?'running':'ready');
+      states[`input_text.tablet_minutka_${n}_poznamka`]=state(`input_text.tablet_minutka_${n}_poznamka`,running?'Těstoviny':'');
+      states[`input_select.tablet_minutka_${n}_mobil`]=state(`input_select.tablet_minutka_${n}_mobil`,n===1?'phone_2':n===2?'phone_1':'none');
+      states[`timer.tablet_minutka_${n}`]=state(`timer.tablet_minutka_${n}`,running?'active':'idle',running?{finishes_at:isoOffset(487)}:{});
+      states[`input_datetime.tablet_minutka_${n}_konec`]=state(`input_datetime.tablet_minutka_${n}_konec`,'00:00:00',{timestamp:running?(now/1000+487):0});
+    }
+    for(const [id,v] of [['switch.example_cellar_hall','on'],['switch.example_cellar_room_1','on'],['switch.example_cellar_room_2','off'],['switch.example_cellar_room_3','off'],['switch.example_cellar_room_4','off'],['binary_sensor.example_cellar_motion_1','on'],['binary_sensor.example_cellar_motion_2','off']])states[id]=state(id,v);
+    for(const [id,v] of [['weather.example_weather','partlycloudy'],['binary_sensor.example_tablet_plugged_in','on'],['sensor.example_room_1_battery','100'],['sensor.example_room_2_battery','88'],['sensor.example_fridge_battery','76'],['sensor.example_freezer_battery','22'],['sensor.example_fridge_humidity','58'],['sensor.example_freezer_humidity','69']])states[id]=state(id,v);
+
+    const dk=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague'}).format(new Date(t));
+    for(const [id,v] of [['sensor.example_room_3_temperature','20.8'],['sensor.example_room_3_humidity','58'],['sensor.example_room_3_battery','92'],['sensor.example_room_4_temperature','21.6'],['sensor.example_room_4_humidity','54'],['sensor.example_room_4_battery','100'],['binary_sensor.example_fridge_door','off'],['sensor.example_fridge_door_battery','100'],['lock.example_entrance_lock','locked']])states[id]=state(id,v,id.startsWith('lock.')?{supported_features:1}:{});
+    const report={since:now-7*86400000,start:dk(now-7*86400000),day:dk(now),open:0,lost:0,hours:Array.from({length:24},(_,i)=>i<11?(i%4):0),hist:Array.from({length:24},(_,i)=>i%5*7),rows:{},recent:Array.from({length:12},(_,i)=>[now-(i+1)*1800000,4000+i*1700])};
+    const row=(n,ms)=>[n,ms,n,ms,65000,now-3600000,1];report.rows.all=row(150,930000);report.rows[dk(now)]=row(18,120000);report.rows[dk(now-86400000)]=row(24,190000);report.rows[dk(now).slice(0,7)]=row(150,930000);report.rows[dk(now).slice(0,4)]=row(150,930000);
+    states['sensor.example_fridge_openings']=state('sensor.example_fridge_openings','150',{prehled:report});
+    const fridgeData={'sensor.example_fridge_temperature':Array.from({length:169},(_,i)=>({lc:(now-7*86400000+i*3600000)/1000,s:String(4.5+Math.sin(i/2)*1.3)})),'binary_sensor.example_fridge_door':[{lc:(now-7*86400000)/1000,s:'off'},...Array.from({length:24},(_,i)=>({lc:(now-(24-i)*1800000+(i%2?9000:0))/1000,s:i%2?'off':'on'}))]};
+
+    const costs=[63,78,69,102,88,111,94];
+    const costHistory=costs.map((v,i)=>({entity_id:'sensor.example_daily_total_cost',state:String(v),last_changed:new Date(now-(6-i)*86400000).toISOString()}));
+    const temperatures=[];
+    for(const id of ['sensor.example_outdoor_temperature','sensor.example_indoor_temperature']){
+      for(let i=0;i<25;i++) temperatures.push({entity_id:id,state:String((id.includes('outdoor')?14:21.5)+Math.sin(i/4)*(id.includes('outdoor')?3.2:.7)),last_changed:new Date(now-(24-i)*3600000).toISOString()});
+    }
+    const hass={callWS:async()=>fridgeData,states,config:{time_zone:'Europe/Prague'},callService:async()=>{},callApi:async(method,url)=>url.includes('entrance_lock')?[[state('lock.example_entrance_lock','unlocked'),{state:'locked',last_changed:new Date(now-600000).toISOString()}]]:url.includes('daily_total_cost')?[costHistory,...['daily_electricity','daily_electricity_cost','daily_gas','daily_gas_cost','daily_water','daily_water_cost'].map(slug=>costHistory.map((sample,i)=>({...sample,entity_id:'sensor.example_'+slug,state:String(Number(states['sensor.example_'+slug].state)*(0.65+i*0.06))})))]:[
+      temperatures.filter(x=>x.entity_id.includes('outdoor')),
+      temperatures.filter(x=>x.entity_id.includes('indoor'))
+    ]};
+    const card=document.querySelector('kitchen-atlas');
+    card.setConfig({});
+    card.hass=hass;
+    setTimeout(()=>{
+      if(location.hash==='#timer') card.shadowRoot.querySelector('.minutka-dialog').showModal();
+      if(location.hash==='#call') card.shadowRoot.querySelector('.call-dialog').showModal();
+      document.documentElement.dataset.ready='yes';
+    },350);
+  </script>
+</body>
+</html>
